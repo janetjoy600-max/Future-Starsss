@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Future Stars — We Learn, We Grow, We Shine</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+background: #ffe6f0;
+margin: 0;
+padding: 0;
+text-align: center;
+}
+header {
+background: #fff;
+padding: 1rem;
+box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+header h1 {
+font-size: 2rem;
+color: #ff4081;
+}
+header h1::before {
+content: "⭐ ";
+}
+nav button {
+margin: 0.5rem;
+padding: 0.5rem 1rem;
+background: #ff4081;
+border: none;
+color: #fff;
+border-radius: 8px;
+cursor: pointer;
+}
+nav button:hover { background: #e73370; }
+.modal {
+display: none;
+position: fixed;
+top: 0; left: 0;
+width: 100%; height: 100%;
+background: rgba(0,0,0,0.6);
+}
+.modal-content {
+background: #fff;
+margin: 10% auto;
+padding: 2rem;
+width: 90%; max-width: 500px;
+border-radius: 10px;
+text-align: left;
+}
+.close {
+float: right;
+font-size: 1.2rem;
+cursor: pointer;
+color: #ff4081;
+}
+form input, form textarea, form select {
+display: block;
+width: 100%;
+margin: 0.5rem 0;
+padding: 0.5rem;
+}
+.translator {
+margin: 1rem;
+}
+footer {
+margin-top: 2rem;
+font-size: 0.9rem;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>Future Stars</h1>
+<p>We Learn, We Grow, We Shine</p>
+</header>
+
+<div class="translator">
+<label>🌍 Translate: </label>
+<select id="languageSwitcher">
+<option value="en">English</option>
+<option value="fr">Français</option>
+</select>
+</div>
+
+<nav>
+<button onclick="openModal('teacherForm')">Apply as Teacher</button>
+<button onclick="openModal('studentForm')">Apply as Parent/Student</button>
+<button onclick="openModal('tutors')">Choose a Tutor</button>
+<button onclick="openModal('admin')">Admin Space</button>
+</nav>
+
+<!-- Teacher Application Modal -->
+<div id="teacherForm" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('teacherForm')">&times;</span>
+<h2>Teacher Application</h2>
+<form>
+<input type="text" placeholder="Full Name" required>
+<input type="email" placeholder="Email" required>
+<input type="text" placeholder="Languages Spoken">
+<input type="text" placeholder="Subjects to Teach">
+<input type="number" placeholder="Hourly Rate (€)">
+<label>Upload Certificate:</label>
+<input type="file">
+<label>Upload Intro Video:</label>
+<input type="file">
+<input type="checkbox" required> I accept the teaching contract
+<button type="submit">Submit</button>
+</form>
+</div>
+</div>
+
+<!-- Parent/Student Application Modal -->
+<div id="studentForm" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('studentForm')">&times;</span>
+<h2>Parent/Student Application</h2>
+<form>
+<input type="text" placeholder="Learner Name" required>
+<input type="number" placeholder="Age" required>
+<input type="text" placeholder="Learning Goals">
+<textarea placeholder="Additional Information"></textarea>
+<a href="https://paydunya.com" target="_blank">
+<button type="button">Pay with PayDunya</button>
+</a>
+</form>
+</div>
+</div>
+
+<!-- Tutors Modal -->
+<div id="tutors" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('tutors')">&times;</span>
+<h2>Choose a Tutor</h2>
+<div>
+<p><strong>Jane Doe</strong> — English/French — €15/hour</p>
+<p><strong>Li Wei</strong> — Chinese — €20/hour</p>
+<p><strong>Carlos Lopez</strong> — Spanish — €18/hour</p>
+</div>
+</div>
+</div>
+
+<!-- Admin Modal -->
+<div id="admin" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('admin')">&times;</span>
+<h2>Admin Space</h2>
+<p>📋 Review Teacher & Student Applications</p>
+<p>📅 Teacher Calendar Setup</p>
+<p>💳 Payment Management (PayDunya)</p>
+</div>
+</div>
+
+<footer>
+<p>&copy; 2025 Future Stars</p>
+</footer>
+
+<script>
+function openModal(id) {
+document.getElementById(id).style.display = 'block';
+}
+function closeModal(id) {
+document.getElementById(id).style.display = 'none';
+}
+
+// Simple translation switcher (demo only)
+const translations = {
+en: {
+"Future Stars": "Future Stars",
+"We Learn, We Grow, We Shine": "We Learn, We Grow, We Shine",
+"Apply as Teacher": "Apply as Teacher",
+"Apply as Parent/Student": "Apply as Parent/Student",
+"Choose a Tutor": "Choose a Tutor",
+"Admin Space": "Admin Space"
+},
+fr: {
+"Future Stars": "Étoiles du Futur",
+"We Learn, We Grow, We Shine": "Nous apprenons, nous grandissons, nous brillons",
+"Apply as Teacher": "Postuler comme enseignant",
+"Apply as Parent/Student": "Postuler comme parent/élève",
+"Choose a Tutor": "Choisir un tuteur",
+"Admin Space": "Espace Admin"
+}
+};
+
+document.getElementById("languageSwitcher").addEventListener("change", function() {
+let lang = this.value;
+document.querySelector("header h1").innerText = translations[lang]["Future Stars"];
+document.querySelector("header p").innerText = translations[lang]["We Learn, We Grow, We Shine"];
+let buttons = document.querySelectorAll("nav button");
+buttons[0].innerText = translations[lang]["Apply as Teacher"];
+buttons[1].innerText = translations[lang]["Apply as Parent/Student"];
+buttons[2].innerText = translations[lang]["Choose a Tutor"];
+buttons[3].innerText = translations[lang]["Admin Space"];
+});
+</script>
+</body>
+</html>
